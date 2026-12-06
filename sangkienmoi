@@ -1,0 +1,1204 @@
+index.html
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuanLyThamThan - Hệ Thống Quản Lý & Đăng Ký Thăm Thân Quân Nhân</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- SheetJS (Đọc & Xuất file Excel .xlsx) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <!-- Chart.js (Biểu đồ thống kê) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background-color: #f2f5f0;
+    }
+    .army-gradient {
+      background: linear-gradient(135deg, #143622 0%, #1f4d32 55%, #2b6341 100%);
+    }
+    .army-pattern {
+      background-image: radial-gradient(rgba(234, 179, 8, 0.12) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+    .gold-border {
+      border-color: #eab308;
+    }
+    @keyframes waveFlag {
+      0%, 100% { transform: rotate(0deg) skewY(0deg); }
+      50% { transform: rotate(1.5deg) skewY(-1deg); }
+    }
+    .flag-wave {
+      animation: waveFlag 3s ease-in-out infinite;
+      transform-origin: left center;
+    }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+  <!-- HEADER QUÂN ĐỘI -->
+  <header class="army-gradient army-pattern text-white border-b-4 border-yellow-500 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 py-4 sm:py-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        
+        <!-- Biểu trưng Cờ đỏ sao vàng + Chú bộ đội + Tên hệ thống -->
+        <div class="flex items-center gap-4">
+          <!-- Minh họa Chú bộ đội & Cờ Tổ quốc (SVG sắc nét) -->
+          <div class="relative flex-shrink-0 w-16 h-16 sm:w-20 sm:h-20 bg-emerald-950/70 rounded-2xl border-2 border-yellow-400 p-1.5 shadow-inner flex items-center justify-center">
+            <svg viewBox="0 0 100 100" class="w-full h-full">
+              <!-- Cờ đỏ sao vàng góc sau -->
+              <g class="flag-wave">
+                <rect x="54" y="8" width="38" height="25" rx="2" fill="#da251d" stroke="#facc15" stroke-width="1"/>
+                <polygon points="73,13 75.2,19.5 82,19.5 76.5,23.5 78.5,30 73,26 67.5,30 69.5,23.5 64,19.5 70.8,19.5" fill="#ffff00"/>
+              </g>
+              <!-- Cán cờ -->
+              <rect x="52" y="6" width="2.5" height="45" fill="#fde047"/>
+              <!-- Vai áo quân phục xanh -->
+              <path d="M16,94 C16,74 30,68 46,68 C62,68 76,74 76,94 Z" fill="#2e6f40" stroke="#143622" stroke-width="2"/>
+              <!-- Cổ áo & Ve áo đỏ -->
+              <polygon points="36,68 46,82 41,68" fill="#dc2626"/>
+              <polygon points="56,68 46,82 51,68" fill="#dc2626"/>
+              <rect x="24" y="78" width="12" height="5" rx="1" fill="#dc2626" stroke="#facc15" stroke-width="0.8"/>
+              <polygon points="30,79 31,81.5 28.8,80 31.2,80 29,81.5" fill="#facc15"/>
+              <!-- Khuôn mặt chú bộ đội -->
+              <path d="M32,44 C32,58 38,66 46,66 C54,66 60,58 60,44 Z" fill="#fed7aa"/>
+              <!-- Mắt & Miệng cười thân thiện -->
+              <circle cx="40" cy="49" r="2" fill="#1e293b"/>
+              <circle cx="52" cy="49" r="2" fill="#1e293b"/>
+              <path d="M41,57 Q46,61 51,57" stroke="#9a3412" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <!-- Mũ cối xanh quân đội -->
+              <path d="M22,42 C24,24 68,24 70,42 Z" fill="#3f7d4c" stroke="#143622" stroke-width="1.5"/>
+              <ellipse cx="46" cy="42" rx="27" ry="4.5" fill="#2b5936" stroke="#143622" stroke-width="1.2"/>
+              <!-- Quân hiệu sao vàng trên mũ -->
+              <circle cx="46" cy="33" r="5.5" fill="#dc2626" stroke="#facc15" stroke-width="1"/>
+              <polygon points="46,29 47.2,32.2 50.5,32.2 47.8,34.1 48.8,37.2 46,35.3 43.2,37.2 44.2,34.1 41.5,32.2 44.8,32.2" fill="#facc15"/>
+            </svg>
+          </div>
+
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="bg-red-600 text-yellow-300 text-xs font-bold px-2.5 py-0.5 rounded border border-yellow-400 uppercase tracking-wider">
+                ★ Quân Đội Nhân Dân Việt Nam
+              </span>
+              <span class="text-xs text-emerald-200 hidden sm:inline">Kỷ luật • Chính quy • Tận tình</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-yellow-400 mt-1">
+              QuanLyThamThan
+            </h1>
+            <p class="text-xs sm:text-sm text-emerald-100">
+              Cổng đăng ký thăm thân trực tuyến & Hệ thống quản lý, thống kê quân nhân tại đơn vị
+            </p>
+          </div>
+        </div>
+
+        <!-- Điều hướng 3 phân hệ chính -->
+        <nav class="flex flex-wrap gap-2 bg-emerald-950/60 p-1.5 rounded-xl border border-emerald-700/70">
+          <button onclick="switchTab('visitor')" id="tab-visitor"
+            class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-yellow-500 text-emerald-950 shadow">
+            <span>📝</span> Khách Đăng Ký Thăm
+          </button>
+          <button onclick="switchTab('officer')" id="tab-officer"
+            class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5 text-emerald-100 hover:bg-emerald-800/70">
+            <span>📊</span> Cán Bộ Quản Lý & Thống Kê
+          </button>
+          <button onclick="switchTab('soldiers')" id="tab-soldiers"
+            class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5 text-emerald-100 hover:bg-emerald-800/70">
+            <span>🪖</span> Danh Sách Quân Nhân (Excel)
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- NỘI DUNG CHÍNH -->
+  <main class="max-w-7xl mx-auto px-4 py-6 flex-grow w-full">
+
+    <!-- ========================================================= -->
+    <!-- PHÂN HỆ 1: KHÁCH ĐĂNG KÝ THĂM THÂN                        -->
+    <!-- ========================================================= -->
+    <section id="view-visitor" class="space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- Cột trái: Quy định & Lưu ý thăm thân -->
+        <div class="bg-white rounded-2xl shadow-sm border-t-4 border-red-600 p-6 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-red-100 text-red-700 flex items-center justify-center font-extrabold text-lg">★</div>
+            <div>
+              <h2 class="font-bold text-lg text-emerald-950">Quy Định Thăm Thân</h2>
+              <p class="text-xs text-slate-500">Áp dụng đối với thân nhân & khách đến đơn vị</p>
+            </div>
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs text-amber-900 space-y-1.5">
+            <p class="font-bold text-amber-950">⏰ Thời gian đón tiếp tại Nhà thăm thân:</p>
+            <p>• <strong>Sáng:</strong> 07h30 – 11h00 (Thứ 7, Chủ nhật & Ngày lễ)</p>
+            <p>• <strong>Chiều:</strong> 13h30 – 16h30 (Thứ 7, Chủ nhật & Ngày lễ)</p>
+          </div>
+
+          <ul class="text-sm text-slate-700 space-y-2.5">
+            <li class="flex items-start gap-2">
+              <span class="text-emerald-700 font-bold">✓</span>
+              <span>Đăng ký trước trực tuyến ít nhất <strong>24 giờ</strong> để trực ban đơn vị sắp xếp tiếp đón chu đáo.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-emerald-700 font-bold">✓</span>
+              <span>Mang theo <strong>CCCD / Căn cước</strong> bản chính để đối chiếu tại cổng gác Vệ binh.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-red-600 font-bold">!</span>
+              <span>Theo quy định đơn vị, mỗi quân nhân không thăm quá <strong>02 lần/tháng</strong> nhằm đảm bảo nền nếp huấn luyện.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-red-600 font-bold">!</span>
+              <span>Không mang chất cháy nổ, rượu bia, thiết bị ghi hình trái phép vào khu vực doanh trại.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Cột phải: Biểu mẫu đăng ký -->
+        <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border-t-4 border-emerald-800 p-6">
+          <div class="border-b border-slate-100 pb-4 mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h2 class="text-xl font-extrabold text-emerald-950">Phiếu Đăng Ký Thăm Quân Nhân</h2>
+              <p class="text-xs text-slate-500">Vui lòng điền chính xác thông tin quân nhân và người đến thăm</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full border border-emerald-200">
+              ● Cổng đăng ký đang mở
+            </span>
+          </div>
+
+          <form id="visitorForm" onsubmit="handleVisitorSubmit(event)" class="space-y-4">
+            <!-- Chọn quân nhân -->
+            <div class="bg-emerald-50/70 p-4 rounded-xl border border-emerald-200 space-y-3">
+              <label class="block text-sm font-bold text-emerald-950">
+                1. Chọn quân nhân cần thăm <span class="text-red-600">*</span>
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <select id="regFilterUnit" onchange="populateSoldierSelect()"
+                  class="px-3 py-2.5 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-600 outline-none">
+                  <option value="">-- Tất cả đơn vị --</option>
+                </select>
+                <select id="regSoldierId" required onchange="checkSoldierVisitLimitWarning()"
+                  class="sm:col-span-2 px-3 py-2.5 bg-white border border-slate-300 rounded-lg text-sm font-medium focus:ring-2 focus:ring-emerald-600 outline-none">
+                  <option value="">-- Chọn Họ tên, Cấp bậc, Đơn vị quân nhân --</option>
+                </select>
+              </div>
+              <!-- Thông tin quân nhân được chọn & Cảnh báo nếu đã vượt 2 lần/tháng -->
+              <div id="regSoldierPreview" class="hidden text-xs bg-white p-3 rounded-lg border border-emerald-200 text-slate-700"></div>
+              <div id="regLimitWarning" class="hidden text-xs bg-red-50 border border-red-300 text-red-800 p-3 rounded-lg font-medium"></div>
+            </div>
+
+            <!-- Thông tin thân nhân -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Họ và tên người đăng ký <span class="text-red-600">*</span></label>
+                <input type="text" id="regVisitorName" required placeholder="Ví dụ: Nguyễn Văn Hùng"
+                  class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-600 outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Quan hệ với quân nhân <span class="text-red-600">*</span></label>
+                <select id="regRelation" required
+                  class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-600 outline-none">
+                  <option value="Bố đẻ">Bố đẻ</option>
+                  <option value="Mẹ đẻ">Mẹ đẻ</option>
+                  <option value="Vợ / Con">Vợ / Con</option>
+                  <option value="Anh / Chị / Em ruột">Anh / Chị / Em ruột</option>
+                  <option value="Ông / Bà / Người thân">Ông / Bà / Người thân</option>
+                  <option value="Bạn bè / Người yêu">Bạn bè / Người yêu</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Số CCCD / Căn cước <span class="text-red-600">*</span></label>
+                <input type="text" id="regCCCD" required placeholder="Nhập 12 số CCCD"
+                  class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-600 outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Số điện thoại liên hệ <span class="text-red-600">*</span></label>
+                <input type="tel" id="regPhone" required placeholder="Ví dụ: 0912345678"
+                  class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-600 outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Ngày dự kiến đến thăm <span class="text-red-600">*</span></label>
+                <input type="date" id="regDate" required
+                  class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-600 outline-none" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Buổi thăm</label>
+                  <select id="regSession"
+                    class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-600 outline-none">
+                    <option value="Sáng (07:30 - 11:00)">Sáng</option>
+                    <option value="Chiều (13:30 - 16:30)">Chiều</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Số người đi</label>
+                  <input type="number" id="regGuestCount" min="1" max="10" value="2"
+                    class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-600 outline-none" />
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Ghi chú thêm (biển số xe, đồ gửi kèm...)</label>
+              <input type="text" id="regNote" placeholder="Ví dụ: Đi xe ô tô 4 chỗ biển số 30A-123.45"
+                class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-600 outline-none" />
+            </div>
+
+            <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <p class="text-xs text-slate-500">Thông tin sẽ được chuyển trực tiếp tới Trực ban đơn vị.</p>
+              <button type="submit"
+                class="w-full sm:w-auto px-6 py-3 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                <span>★</span> Gửi Đăng Ký Thăm Thân
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Tra cứu nhanh lịch sử đăng ký gần đây -->
+      <div class="bg-white rounded-2xl shadow-sm p-6 border border-slate-200">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <h3 class="font-bold text-emerald-950 text-base">📋 Danh sách đăng ký thăm thân gần đây</h3>
+          <span class="text-xs text-slate-500">Cập nhật tự động theo thời gian thực</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead>
+              <tr class="bg-emerald-900 text-yellow-300 text-xs uppercase">
+                <th class="py-2.5 px-3 rounded-tl-lg">Ngày thăm</th>
+                <th class="py-2.5 px-3">Quân nhân được thăm</th>
+                <th class="py-2.5 px-3">Đơn vị</th>
+                <th class="py-2.5 px-3">Người thăm (Quan hệ)</th>
+                <th class="py-2.5 px-3">Số người</th>
+                <th class="py-2.5 px-3 rounded-tr-lg">Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody id="publicRecentVisitsBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PHÂN HỆ 2: CÁN BỘ QUẢN LÝ, CẢNH BÁO & THỐNG KÊ BIỂU ĐỒ   -->
+    <!-- ========================================================= -->
+    <section id="view-officer" class="hidden space-y-6">
+      
+      <!-- 4 Thẻ chỉ số tổng quan (1 tuần, 1 tháng, 2 tháng, 3 tháng + Cảnh báo) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-5 shadow-sm border-l-4 border-emerald-700">
+          <div class="text-xs font-bold text-slate-500 uppercase">Tổng lượt thăm (1 Tuần / 1 Tháng)</div>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="kpi1W" class="text-2xl font-extrabold text-emerald-900">0</span>
+            <span class="text-xs text-slate-500">lượt/tuần</span>
+            <span class="text-slate-300">|</span>
+            <span id="kpi1M" class="text-2xl font-extrabold text-emerald-700">0</span>
+            <span class="text-xs text-slate-500">lượt/tháng</span>
+          </div>
+          <p class="text-xs text-emerald-700 mt-1 font-medium">Tính trong 7 ngày & 30 ngày gần nhất</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 shadow-sm border-l-4 border-blue-700">
+          <div class="text-xs font-bold text-slate-500 uppercase">Tổng lượt thăm (2 Tháng / 3 Tháng)</div>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="kpi2M" class="text-2xl font-extrabold text-blue-900">0</span>
+            <span class="text-xs text-slate-500">lượt/2T</span>
+            <span class="text-slate-300">|</span>
+            <span id="kpi3M" class="text-2xl font-extrabold text-blue-700">0</span>
+            <span class="text-xs text-slate-500">lượt/3T</span>
+          </div>
+          <p class="text-xs text-blue-700 mt-1 font-medium">Lũy kế 60 ngày & 90 ngày qua</p>
+        </div>
+
+        <div class="bg-red-50 rounded-2xl p-5 shadow-sm border-l-4 border-red-600">
+          <div class="text-xs font-bold text-red-800 uppercase flex items-center justify-between">
+            <span>⚠️ Thăm quá 2 lần / 1 tháng</span>
+            <span class="bg-red-600 text-white text-[10px] px-2 py-0.5 rounded-full">Vượt định mức</span>
+          </div>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="kpiOver2M" class="text-3xl font-extrabold text-red-700">0</span>
+            <span class="text-xs font-semibold text-red-700">quân nhân</span>
+          </div>
+          <p class="text-xs text-red-700 mt-1">Cần nhắc nhở & điều tiết lịch thăm</p>
+        </div>
+
+        <div class="bg-amber-50 rounded-2xl p-5 shadow-sm border-l-4 border-amber-500">
+          <div class="text-xs font-bold text-amber-900 uppercase flex items-center justify-between">
+            <span>💛 2–3 tháng chưa có người thăm</span>
+            <span class="bg-amber-500 text-white text-[10px] px-2 py-0.5 rounded-full">Cần quan tâm</span>
+          </div>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="kpiNoVisit23M" class="text-3xl font-extrabold text-amber-800">0</span>
+            <span class="text-xs font-semibold text-amber-800">quân nhân</span>
+          </div>
+          <p class="text-xs text-amber-800 mt-1">Cán bộ nắm bắt tư tưởng, động viên</p>
+        </div>
+      </div>
+
+      <!-- Khu vực Biểu đồ trực quan -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Biểu đồ cột: Số lượt thăm theo từng quân nhân -->
+        <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm p-5 border border-slate-200">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="font-extrabold text-emerald-950 text-base">📊 Biểu Đồ Lượt Thăm Theo Quân Nhân</h3>
+              <p class="text-xs text-slate-500">So sánh số lượt thăm trong 1 tuần, 1 tháng, 2 tháng, 3 tháng</p>
+            </div>
+            <select id="chartUnitFilter" onchange="renderCharts()"
+              class="px-3 py-1.5 border border-slate-300 rounded-lg text-xs font-semibold bg-slate-50">
+              <option value="">Tất cả đơn vị</option>
+            </select>
+          </div>
+          <div class="h-72">
+            <canvas id="soldierVisitsChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Biểu đồ tròn: Tỷ lệ cảnh báo quản lý -->
+        <div class="bg-white rounded-2xl shadow-sm p-5 border border-slate-200 flex flex-col justify-between">
+          <div>
+            <h3 class="font-extrabold text-emerald-950 text-base">🎯 Phân Loại Tình Hình Thăm Thân</h3>
+            <p class="text-xs text-slate-500 mb-3">Tỷ lệ quân nhân theo ngưỡng cảnh báo của đơn vị</p>
+          </div>
+          <div class="h-60 flex items-center justify-center">
+            <canvas id="alertStatusChart"></canvas>
+          </div>
+          <div class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-600 flex justify-between">
+            <span>Tổng quân số quản lý:</span>
+            <strong id="totalSoldierCountLabel" class="text-emerald-900">0 đồng chí</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bảng Thống Kê Chi Tiết & Cảnh Báo Từng Quân Nhân -->
+      <div class="bg-white rounded-2xl shadow-sm p-6 border border-slate-200 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-lg font-extrabold text-emerald-950">📋 Bảng Thống Kê Lượt Thăm & Cảnh Báo Quân Nhân</h3>
+            <p class="text-xs text-slate-500">Tự động phát hiện trường hợp thăm > 2 lần/tháng và trường hợp 2–3 tháng không có thân nhân lên thăm</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="exportStatisticsExcel()"
+              class="px-3.5 py-2 bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold rounded-lg shadow-sm transition">
+              📥 Xuất Báo Cáo Thống Kê (.xlsx)
+            </button>
+          </div>
+        </div>
+
+        <!-- Bộ lọc trạng thái cảnh báo -->
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <button onclick="setStatFilter('all')" id="filter-all"
+            class="stat-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-900 text-yellow-300">
+            Tất cả quân nhân
+          </button>
+          <button onclick="setStatFilter('over2')" id="filter-over2"
+            class="stat-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-red-100 text-red-800 hover:bg-red-200">
+            🚨 Thăm quá 2 lần / 1 tháng
+          </button>
+          <button onclick="setStatFilter('no2m')" id="filter-no2m"
+            class="stat-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-100 text-amber-900 hover:bg-amber-200">
+            ⚠️ 2 tháng không có ai thăm
+          </button>
+          <button onclick="setStatFilter('no3m')" id="filter-no3m"
+            class="stat-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-100 text-orange-900 hover:bg-orange-200">
+            ❗ 3 tháng không có ai thăm
+          </button>
+          <input type="text" id="statSearchInput" onkeyup="renderStatsTable()" placeholder="Tìm tên, cấp bậc, đơn vị..."
+            class="ml-auto px-3 py-1.5 border border-slate-300 rounded-lg text-xs w-full sm:w-64 outline-none focus:ring-2 focus:ring-emerald-600" />
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead>
+              <tr class="bg-emerald-950 text-yellow-300 text-xs uppercase">
+                <th class="py-3 px-3 rounded-tl-lg">STT</th>
+                <th class="py-3 px-3">Quân nhân</th>
+                <th class="py-3 px-3">Cấp bậc / Chức vụ</th>
+                <th class="py-3 px-3">Đơn vị</th>
+                <th class="py-3 px-3 text-center">1 Tuần</th>
+                <th class="py-3 px-3 text-center">1 Tháng</th>
+                <th class="py-3 px-3 text-center">2 Tháng</th>
+                <th class="py-3 px-3 text-center">3 Tháng</th>
+                <th class="py-3 px-3 rounded-tr-lg">Cảnh báo & Đánh giá</th>
+              </tr>
+            </thead>
+            <tbody id="statsTableBody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Bảng Duyệt & Quản Lý Phiếu Đăng Ký Thăm -->
+      <div class="bg-white rounded-2xl shadow-sm p-6 border border-slate-200 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-extrabold text-emerald-950">🛡️ Quản Lý Phiếu Đăng Ký & Lịch Sử Thăm</h3>
+            <p class="text-xs text-slate-500">Cán bộ trực ban duyệt phiếu đăng ký trực tuyến hoặc xóa lượt thăm không hợp lệ</p>
+          </div>
+          <button onclick="resetDemoData()"
+            class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg border border-slate-300">
+            🔄 Khôi phục dữ liệu mẫu ban đầu
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-800 text-white text-xs uppercase">
+                <th class="py-2.5 px-3 rounded-tl-lg">Ngày thăm</th>
+                <th class="py-2.5 px-3">Quân nhân</th>
+                <th class="py-2.5 px-3">Thân nhân đăng ký</th>
+                <th class="py-2.5 px-3">CCCD / SĐT</th>
+                <th class="py-2.5 px-3">Ghi chú</th>
+                <th class="py-2.5 px-3">Trạng thái</th>
+                <th class="py-2.5 px-3 text-right rounded-tr-lg">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="officerVisitsTableBody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PHÂN HỆ 3: DANH SÁCH QUÂN NHÂN & IMPORT EXCEL             -->
+    <!-- ========================================================= -->
+    <section id="view-soldiers" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm p-6 border-t-4 border-yellow-500 space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-extrabold text-emerald-950">🪖 Quản Lý Danh Sách Quân Nhân Đơn Vị</h2>
+            <p class="text-xs text-slate-600 mt-1">
+              Hỗ trợ nhập hàng loạt từ tệp Excel (<code>.xlsx</code>, <code>.xls</code>, <code>.csv</code>) với các cột:
+              <strong>Họ và tên, Ngày tháng năm sinh, Cấp bậc, Chức vụ, Đơn vị, Quê quán, Bố mẹ</strong>.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="downloadSampleExcel()"
+              class="px-4 py-2.5 bg-amber-500 hover:bg-amber-600 text-emerald-950 font-bold text-xs sm:text-sm rounded-xl shadow-sm transition flex items-center gap-1.5">
+              <span>📄</span> Tải File Excel Mẫu
+            </button>
+
+            <label class="cursor-pointer px-4 py-2.5 bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs sm:text-sm rounded-xl shadow-sm transition flex items-center gap-1.5">
+              <span>📤</span> Import Danh Sách Từ Excel
+              <input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv" onchange="handleExcelImport(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Thanh tìm kiếm danh sách quân nhân -->
+        <div class="flex flex-col sm:flex-row gap-3 pt-2 border-t border-slate-100">
+          <input type="text" id="soldierSearchInput" onkeyup="renderSoldiersTable()"
+            placeholder="Tìm kiếm theo họ tên, quê quán, tên bố mẹ, đơn vị..."
+            class="flex-grow px-3.5 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-emerald-600" />
+          <select id="soldierUnitFilter" onchange="renderSoldiersTable()"
+            class="px-3.5 py-2 border border-slate-300 rounded-lg text-sm bg-white outline-none focus:ring-2 focus:ring-emerald-600">
+            <option value="">Tất cả đơn vị</option>
+          </select>
+        </div>
+
+        <!-- Bảng danh sách quân nhân đầy đủ các trường -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead>
+              <tr class="bg-emerald-900 text-yellow-300 text-xs uppercase">
+                <th class="py-3 px-3 rounded-tl-lg">STT</th>
+                <th class="py-3 px-3">Họ và tên</th>
+                <th class="py-3 px-3">Ngày sinh</th>
+                <th class="py-3 px-3">Cấp bậc</th>
+                <th class="py-3 px-3">Chức vụ</th>
+                <th class="py-3 px-3">Đơn vị</th>
+                <th class="py-3 px-3">Quê quán</th>
+                <th class="py-3 px-3 rounded-tr-lg">Họ tên Bố / Mẹ</th>
+              </tr>
+            </thead>
+            <tbody id="soldiersTableBody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-emerald-950 text-emerald-200 border-t-2 border-yellow-500 mt-10">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between text-xs gap-2">
+      <div class="flex items-center gap-2">
+        <span class="text-yellow-400 font-bold">★ QuanLyThamThan</span>
+        <span>— Hệ thống Quản lý & Đăng ký Thăm thân Quân nhân</span>
+      </div>
+      <div class="text-emerald-400">Dữ liệu lưu trữ an toàn trên trình duyệt • Hỗ trợ xuất/nhập Excel chuẩn</div>
+    </div>
+  </footer>
+
+  <!-- TOAST THÔNG BÁO -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-emerald-900 text-white border-l-4 border-yellow-400 px-4 py-3 rounded-xl shadow-xl text-sm font-medium"></div>
+
+  <script>
+    // =========================================================================
+    // 1. KHỞI TẠO DỮ LIỆU MẪU & LƯU TRỮ LOCALSTORAGE
+    // =========================================================================
+    const STORAGE_SOLDIERS_KEY = 'qltt_soldiers_v1';
+    const STORAGE_VISITS_KEY = 'qltt_visits_v1';
+
+    function getDaysAgoISO(daysAgo) {
+      const d = new Date();
+      d.setDate(d.getDate() - daysAgo);
+      return d.toISOString().split('T')[0];
+    }
+
+    function getTodayISO() {
+      return new Date().toISOString().split('T')[0];
+    }
+
+    function createDefaultSoldiers() {
+      return [
+        { id: 'QN01', fullName: 'Nguyễn Văn An', dob: '15/04/2005', rank: 'Binh nhất', position: 'Chiến sĩ', unit: 'Trung đội 1 - Đại đội 1', hometown: 'Sơn Tịnh, Quảng Ngãi', parents: 'Bố: Nguyễn Văn Bình - Mẹ: Lê Thị Cúc' },
+        { id: 'QN02', fullName: 'Trần Minh Quân', dob: '22/08/2004', rank: 'Hạ sĩ', position: 'Tiểu đội trưởng', unit: 'Trung đội 1 - Đại đội 1', hometown: 'Tam Kỳ, Quảng Nam', parents: 'Bố: Trần Văn Dũng - Mẹ: Phạm Thị Hoa' },
+        { id: 'QN03', fullName: 'Lê Hoàng Nam', dob: '10/11/2005', rank: 'Binh nhất', position: 'Chiến sĩ', unit: 'Trung đội 1 - Đại đội 1', hometown: 'Hải Châu, Đà Nẵng', parents: 'Bố: Lê Văn Hải - Mẹ: Võ Thị Lan' },
+        { id: 'QN04', fullName: 'Phạm Quốc Bảo', dob: '03/02/2005', rank: 'Binh nhì', position: 'Chiến sĩ', unit: 'Trung đội 2 - Đại đội 1', hometown: 'Bình Sơn, Quảng Ngãi', parents: 'Bố: Phạm Văn Khánh - Mẹ: Đặng Thị Mai' },
+        { id: 'QN05', fullName: 'Võ Thành Đạt', dob: '19/07/2004', rank: 'Trung sĩ', position: 'Khẩu đội trưởng', unit: 'Trung đội 2 - Đại đội 1', hometown: 'Quy Nhơn, Bình Định', parents: 'Bố: Võ Văn Long - Mẹ: Nguyễn Thị Nga' },
+        { id: 'QN06', fullName: 'Đặng Hữu Phước', dob: '28/09/2005', rank: 'Binh nhất', position: 'Chiến sĩ', unit: 'Trung đội 2 - Đại đội 1', hometown: 'Tuy Hòa, Phú Yên', parents: 'Bố: Đặng Văn Minh - Mẹ: Trần Thị Oanh' },
+        { id: 'QN07', fullName: 'Hoàng Gia Huy', dob: '12/01/2005', rank: 'Binh nhất', position: 'Chiến sĩ', unit: 'Trung đội 3 - Đại đội 1', hometown: 'Huế, Thừa Thiên Huế', parents: 'Bố: Hoàng Văn Phúc - Mẹ: Bùi Thị Quyên' },
+        { id: 'QN08', fullName: 'Bùi Đức Thắng', dob: '05/06/2004', rank: 'Hạ sĩ', position: 'Tiểu đội trưởng', unit: 'Trung đội 3 - Đại đội 1', hometown: 'Pleiku, Gia Lai', parents: 'Bố: Bùi Văn Sơn - Mẹ: Hồ Thị Tâm' }
+      ];
+    }
+
+    function createDefaultVisits() {
+      return [
+        // QN01: Thăm 3 lần trong 1 tháng (Cảnh báo thăm quá 2 lần/tháng!)
+        { id: 'V01', soldierId: 'QN01', visitorName: 'Nguyễn Văn Bình', relation: 'Bố đẻ', cccd: '051078001234', phone: '0905111222', visitDate: getDaysAgoISO(2), session: 'Sáng (07:30 - 11:00)', guestCount: 2, note: 'Gửi đồ dùng cá nhân', status: 'Đã duyệt' },
+        { id: 'V02', soldierId: 'QN01', visitorName: 'Lê Thị Cúc', relation: 'Mẹ đẻ', cccd: '051180005678', phone: '0905111333', visitDate: getDaysAgoISO(12), session: 'Chiều (13:30 - 16:30)', guestCount: 3, note: '', status: 'Đã duyệt' },
+        { id: 'V03', soldierId: 'QN01', visitorName: 'Nguyễn Thị Lan', relation: 'Anh / Chị / Em ruột', cccd: '051301009999', phone: '0905111444', visitDate: getDaysAgoISO(23), session: 'Sáng (07:30 - 11:00)', guestCount: 2, note: '', status: 'Đã duyệt' },
+
+        // QN02: Thăm 3 lần trong 1 tháng (Cảnh báo thăm quá 2 lần/tháng!)
+        { id: 'V04', soldierId: 'QN02', visitorName: 'Trần Văn Dũng', relation: 'Bố đẻ', cccd: '049075002345', phone: '0914222333', visitDate: getDaysAgoISO(4), session: 'Sáng (07:30 - 11:00)', guestCount: 2, note: '', status: 'Đã duyệt' },
+        { id: 'V05', soldierId: 'QN02', visitorName: 'Phạm Thị Hoa', relation: 'Mẹ đẻ', cccd: '049179006789', phone: '0914222444', visitDate: getDaysAgoISO(15), session: 'Sáng (07:30 - 11:00)', guestCount: 2, note: '', status: 'Đã duyệt' },
+        { id: 'V06', soldierId: 'QN02', visitorName: 'Trần Văn Dũng', relation: 'Bố đẻ', cccd: '049075002345', phone: '0914222333', visitDate: getDaysAgoISO(26), session: 'Chiều (13:30 - 16:30)', guestCount: 1, note: '', status: 'Đã duyệt' },
+
+        // QN03: Thăm 1 lần trong tuần qua (Bình thường)
+        { id: 'V07', soldierId: 'QN03', visitorName: 'Lê Văn Hải', relation: 'Bố đẻ', cccd: '048076003456', phone: '0935333444', visitDate: getDaysAgoISO(3), session: 'Sáng (07:30 - 11:00)', guestCount: 2, note: 'Xe máy 43D1-56789', status: 'Đã duyệt' },
+
+        // QN04: 2 tháng không có ai lên thăm (Lần gần nhất cách đây 72 ngày -> trong 3 tháng có 1 lần, nhưng 2 tháng = 0)
+        { id: 'V08', soldierId: 'QN04', visitorName: 'Phạm Văn Khánh', relation: 'Bố đẻ', cccd: '051074004567', phone: '0988444555', visitDate: getDaysAgoISO(72), session: 'Sáng (07:30 - 11:00)', guestCount: 2, note: '', status: 'Đã duyệt' },
+
+        // QN05: 3 tháng không có ai lên thăm (0 lượt trong 90 ngày qua!)
+        // QN06: 3 tháng không có ai lên thăm (0 lượt trong 90 ngày qua!)
+
+        // QN07: Thăm 1 lần cách đây 20 ngày (Bình thường)
+        { id: 'V09', soldierId: 'QN07', visitorName: 'Hoàng Văn Phúc', relation: 'Bố đẻ', cccd: '046077005678', phone: '0977555666', visitDate: getDaysAgoISO(20), session: 'Chiều (13:30 - 16:30)', guestCount: 3, note: '', status: 'Đã duyệt' },
+
+        // QN08: 2 tháng không có ai lên thăm (Lần gần nhất 68 ngày trước)
+        { id: 'V10', soldierId: 'QN08', visitorName: 'Bùi Văn Sơn', relation: 'Bố đẻ', cccd: '064073006789', phone: '0966777888', visitDate: getDaysAgoISO(68), session: 'Sáng (07:30 - 11:00)', guestCount: 2, note: '', status: 'Đã duyệt' }
+      ];
+    }
+
+    let soldiers = JSON.parse(localStorage.getItem(STORAGE_SOLDIERS_KEY)) || createDefaultSoldiers();
+    let visits = JSON.parse(localStorage.getItem(STORAGE_VISITS_KEY)) || createDefaultVisits();
+    let currentStatFilter = 'all';
+    let barChartInstance = null;
+    let doughnutChartInstance = null;
+
+    function saveData() {
+      localStorage.setItem(STORAGE_SOLDIERS_KEY, JSON.stringify(soldiers));
+      localStorage.setItem(STORAGE_VISITS_KEY, JSON.stringify(visits));
+    }
+
+    function resetDemoData() {
+      if (!confirm('Bạn có chắc muốn khôi phục dữ liệu quân nhân và lượt thăm mẫu ban đầu?')) return;
+      soldiers = createDefaultSoldiers();
+      visits = createDefaultVisits();
+      saveData();
+      refreshAllViews();
+      showToast('Đã khôi phục dữ liệu mẫu thành công!');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 4000);
+    }
+
+    // =========================================================================
+    // 2. ĐIỀU HƯỚNG TAB
+    // =========================================================================
+    function switchTab(tabName) {
+      ['visitor', 'officer', 'soldiers'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.add('hidden');
+        const btn = document.getElementById(`tab-${t}`);
+        btn.classList.remove('bg-yellow-500', 'text-emerald-950', 'shadow');
+        btn.classList.add('text-emerald-100', 'hover:bg-emerald-800/70');
+      });
+
+      document.getElementById(`view-${tabName}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`tab-${tabName}`);
+      activeBtn.classList.add('bg-yellow-500', 'text-emerald-950', 'shadow');
+      activeBtn.classList.remove('text-emerald-100', 'hover:bg-emerald-800/70');
+
+      if (tabName === 'officer') {
+        renderOfficerDashboard();
+      }
+    }
+
+    // =========================================================================
+    // 3. TÍNH TOÁN THỐNG KÊ 1 TUẦN, 1 THÁNG, 2 THÁNG, 3 THÁNG & CẢNH BÁO
+    // =========================================================================
+    function getSoldierVisitStats(soldierId) {
+      const now = new Date();
+      now.setHours(23, 59, 59, 999);
+
+      const msPerDay = 24 * 60 * 60 * 1000;
+      const validVisits = visits.filter(v => v.soldierId === soldierId && v.status !== 'Từ chối');
+
+      let count1W = 0, count1M = 0, count2M = 0, count3M = 0;
+
+      validVisits.forEach(v => {
+        const vDate = new Date(v.visitDate + 'T12:00:00');
+        const diffDays = Math.floor((now - vDate) / msPerDay);
+        if (diffDays <= 7) count1W++;
+        if (diffDays <= 30) count1M++;
+        if (diffDays <= 60) count2M++;
+        if (diffDays <= 90) count3M++;
+      });
+
+      const isOver2In1M = count1M > 2;
+      const isNoVisit3M = count3M === 0;
+      const isNoVisit2M = count2M === 0;
+
+      return { count1W, count1M, count2M, count3M, isOver2In1M, isNoVisit2M, isNoVisit3M };
+    }
+
+    // =========================================================================
+    // 4. PHÂN HỆ KHÁCH ĐĂNG KÝ THĂM
+    // =========================================================================
+    function populateUnitDropdowns() {
+      const units = [...new Set(soldiers.map(s => s.unit).filter(Boolean))];
+      const dropdownIds = ['regFilterUnit', 'chartUnitFilter', 'soldierUnitFilter'];
+
+      dropdownIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const currentVal = el.value;
+        el.innerHTML = `<option value="">-- Tất cả đơn vị (${units.length}) --</option>` +
+          units.map(u => `<option value="${u}">${u}</option>`).join('');
+        if (units.includes(currentVal)) el.value = currentVal;
+      });
+    }
+
+    function populateSoldierSelect() {
+      const unitFilter = document.getElementById('regFilterUnit').value;
+      const select = document.getElementById('regSoldierId');
+      const filtered = unitFilter ? soldiers.filter(s => s.unit === unitFilter) : soldiers;
+
+      select.innerHTML = `<option value="">-- Chọn Quân nhân (${filtered.length} đồng chí) --</option>` +
+        filtered.map(s => `<option value="${s.id}">${s.fullName} (${s.rank} - ${s.unit})</option>`).join('');
+
+      document.getElementById('regSoldierPreview').classList.add('hidden');
+      document.getElementById('regLimitWarning').classList.add('hidden');
+    }
+
+    function checkSoldierVisitLimitWarning() {
+      const soldierId = document.getElementById('regSoldierId').value;
+      const previewEl = document.getElementById('regSoldierPreview');
+      const warningEl = document.getElementById('regLimitWarning');
+
+      if (!soldierId) {
+        previewEl.classList.add('hidden');
+        warningEl.classList.add('hidden');
+        return;
+      }
+
+      const soldier = soldiers.find(s => s.id === soldierId);
+      const stats = getSoldierVisitStats(soldierId);
+
+      previewEl.innerHTML = `
+        <div class="flex flex-wrap justify-between gap-2">
+          <span><strong>Quân nhân:</strong> ${soldier.fullName} • <strong>Cấp bậc:</strong> ${soldier.rank} (${soldier.position})</span>
+          <span><strong>Quê quán:</strong> ${soldier.hometown}</span>
+        </div>
+        <div class="mt-1 text-slate-500"><strong>Thân nhân:</strong> ${soldier.parents}</div>
+      `;
+      previewEl.classList.remove('hidden');
+
+      if (stats.count1M >= 2) {
+        warningEl.innerHTML = `⚠️ <strong>Lưu ý quy định:</strong> Đồng chí <strong>${soldier.fullName}</strong> đã có <strong>${stats.count1M} lượt thăm</strong> trong 30 ngày qua (định mức tối đa 02 lần/tháng). Phiếu đăng ký của quý khách vẫn sẽ được ghi nhận để Chỉ huy đơn vị xem xét giải quyết.`;
+        warningEl.classList.remove('hidden');
+      } else {
+        warningEl.classList.add('hidden');
+      }
+    }
+
+    function handleVisitorSubmit(e) {
+      e.preventDefault();
+      const soldierId = document.getElementById('regSoldierId').value;
+      if (!soldierId) return alert('Vui lòng chọn quân nhân cần thăm!');
+
+      const newVisit = {
+        id: 'V' + Date.now(),
+        soldierId,
+        visitorName: document.getElementById('regVisitorName').value.trim(),
+        relation: document.getElementById('regRelation').value,
+        cccd: document.getElementById('regCCCD').value.trim(),
+        phone: document.getElementById('regPhone').value.trim(),
+        visitDate: document.getElementById('regDate').value,
+        session: document.getElementById('regSession').value,
+        guestCount: parseInt(document.getElementById('regGuestCount').value, 10) || 1,
+        note: document.getElementById('regNote').value.trim(),
+        status: 'Chờ duyệt'
+      };
+
+      visits.unshift(newVisit);
+      saveData();
+      e.target.reset();
+      document.getElementById('regDate').value = getTodayISO();
+      document.getElementById('regSoldierPreview').classList.add('hidden');
+      document.getElementById('regLimitWarning').classList.add('hidden');
+
+      refreshAllViews();
+      showToast('★ Đăng ký thăm thân thành công! Trực ban đơn vị đã nhận được thông tin.');
+    }
+
+    function renderPublicRecentVisits() {
+      const tbody = document.getElementById('publicRecentVisitsBody');
+      const recent = visits.slice(0, 8);
+
+      tbody.innerHTML = recent.map(v => {
+        const s = soldiers.find(item => item.id === v.soldierId) || { fullName: 'Không rõ', rank: '', unit: '' };
+        const badgeClass = v.status === 'Đã duyệt'
+          ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
+          : v.status === 'Từ chối'
+          ? 'bg-red-100 text-red-800 border-red-200'
+          : 'bg-amber-100 text-amber-800 border-amber-200';
+
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 px-3 font-medium">${v.visitDate} <span class="text-xs text-slate-400 block">${v.session}</span></td>
+            <td class="py-2.5 px-3 font-bold text-emerald-950">${s.fullName} <span class="text-xs font-normal text-slate-500">(${s.rank})</span></td>
+            <td class="py-2.5 px-3 text-xs">${s.unit}</td>
+            <td class="py-2.5 px-3">${v.visitorName} <span class="text-xs text-slate-500">(${v.relation})</span></td>
+            <td class="py-2.5 px-3">${v.guestCount} người</td>
+            <td class="py-2.5 px-3"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold border ${badgeClass}">${v.status}</span></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 5. PHÂN HỆ CÁN BỘ QUẢN LÝ, THỐNG KÊ & BIỂU ĐỒ
+    // =========================================================================
+    function setStatFilter(filterKey) {
+      currentStatFilter = filterKey;
+      document.querySelectorAll('.stat-filter-btn').forEach(btn => {
+        btn.classList.remove('ring-2', 'ring-offset-1', 'ring-emerald-700');
+      });
+      document.getElementById(`filter-${filterKey}`).classList.add('ring-2', 'ring-offset-1', 'ring-emerald-700');
+      renderStatsTable();
+    }
+
+    function renderOfficerDashboard() {
+      let sum1W = 0, sum1M = 0, sum2M = 0, sum3M = 0;
+      let countOver2 = 0, countNo23M = 0;
+
+      soldiers.forEach(s => {
+        const st = getSoldierVisitStats(s.id);
+        sum1W += st.count1W;
+        sum1M += st.count1M;
+        sum2M += st.count2M;
+        sum3M += st.count3M;
+        if (st.isOver2In1M) countOver2++;
+        if (st.isNoVisit2M || st.isNoVisit3M) countNo23M++;
+      });
+
+      document.getElementById('kpi1W').textContent = sum1W;
+      document.getElementById('kpi1M').textContent = sum1M;
+      document.getElementById('kpi2M').textContent = sum2M;
+      document.getElementById('kpi3M').textContent = sum3M;
+      document.getElementById('kpiOver2M').textContent = countOver2;
+      document.getElementById('kpiNoVisit23M').textContent = countNo23M;
+      document.getElementById('totalSoldierCountLabel').textContent = `${soldiers.length} đồng chí`;
+
+      renderStatsTable();
+      renderCharts();
+      renderOfficerVisitsTable();
+    }
+
+    function renderStatsTable() {
+      const tbody = document.getElementById('statsTableBody');
+      const keyword = document.getElementById('statSearchInput').value.toLowerCase().trim();
+
+      const rows = soldiers.map((s, idx) => {
+        const st = getSoldierVisitStats(s.id);
+        return { soldier: s, stats: st, index: idx + 1 };
+      }).filter(item => {
+        const matchSearch = !keyword ||
+          item.soldier.fullName.toLowerCase().includes(keyword) ||
+          item.soldier.unit.toLowerCase().includes(keyword) ||
+          item.soldier.rank.toLowerCase().includes(keyword);
+        if (!matchSearch) return false;
+
+        if (currentStatFilter === 'over2') return item.stats.isOver2In1M;
+        if (currentStatFilter === 'no2m') return item.stats.isNoVisit2M;
+        if (currentStatFilter === 'no3m') return item.stats.isNoVisit3M;
+        return true;
+      });
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" class="py-6 text-center text-slate-400">Không có quân nhân nào thuộc tiêu chí lọc này.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(({ soldier, stats, index }) => {
+        let alertsHtml = [];
+        if (stats.isOver2In1M) {
+          alertsHtml.push(`<span class="inline-block bg-red-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">🚨 Thăm quá 2 lần/tháng (${stats.count1M} lượt)</span>`);
+        }
+        if (stats.isNoVisit3M) {
+          alertsHtml.push(`<span class="inline-block bg-orange-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">❗ 3 tháng chưa có người thăm</span>`);
+        } else if (stats.isNoVisit2M) {
+          alertsHtml.push(`<span class="inline-block bg-amber-500 text-emerald-950 text-xs font-bold px-2.5 py-0.5 rounded-full">⚠️ 2 tháng chưa có người thăm</span>`);
+        }
+        if (alertsHtml.length === 0) {
+          alertsHtml.push(`<span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-semibold px-2.5 py-0.5 rounded-full">✓ Bình thường</span>`);
+        }
+
+        const rowHighlight = stats.isOver2In1M ? 'bg-red-50/50' : (stats.isNoVisit3M || stats.isNoVisit2M) ? 'bg-amber-50/50' : 'hover:bg-slate-50';
+
+        return `
+          <tr class="${rowHighlight}">
+            <td class="py-3 px-3 font-semibold text-slate-500">${index}</td>
+            <td class="py-3 px-3 font-bold text-emerald-950">${soldier.fullName}</td>
+            <td class="py-3 px-3 text-xs">${soldier.rank} • ${soldier.position}</td>
+            <td class="py-3 px-3 text-xs font-medium">${soldier.unit}</td>
+            <td class="py-3 px-3 text-center font-bold">${stats.count1W}</td>
+            <td class="py-3 px-3 text-center font-extrabold ${stats.isOver2In1M ? 'text-red-600 text-base' : 'text-emerald-800'}">${stats.count1M}</td>
+            <td class="py-3 px-3 text-center font-bold ${stats.isNoVisit2M ? 'text-amber-700' : ''}">${stats.count2M}</td>
+            <td class="py-3 px-3 text-center font-bold ${stats.isNoVisit3M ? 'text-orange-700' : ''}">${stats.count3M}</td>
+            <td class="py-3 px-3 space-y-1">${alertsHtml.join(' ')}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderCharts() {
+      const unitFilter = document.getElementById('chartUnitFilter').value;
+      const filteredSoldiers = unitFilter ? soldiers.filter(s => s.unit === unitFilter) : soldiers;
+
+      const labels = filteredSoldiers.map(s => s.fullName);
+      const data1W = filteredSoldiers.map(s => getSoldierVisitStats(s.id).count1W);
+      const data1M = filteredSoldiers.map(s => getSoldierVisitStats(s.id).count1M);
+      const data2M = filteredSoldiers.map(s => getSoldierVisitStats(s.id).count2M);
+      const data3M = filteredSoldiers.map(s => getSoldierVisitStats(s.id).count3M);
+
+      const ctxBar = document.getElementById('soldierVisitsChart').getContext('2d');
+      if (barChartInstance) barChartInstance.destroy();
+
+      barChartInstance = new Chart(ctxBar, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            { label: '1 Tuần', data: data1W, backgroundColor: '#eab308', borderRadius: 4 },
+            { label: '1 Tháng (Định mức ≤ 2)', data: data1M, backgroundColor: '#dc2626', borderRadius: 4 },
+            { label: '2 Tháng', data: data2M, backgroundColor: '#15803d', borderRadius: 4 },
+            { label: '3 Tháng', data: data3M, backgroundColor: '#143622', borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { font: { family: 'Be Vietnam Pro', size: 11 } } }
+          },
+          scales: {
+            y: { beginAtZero: true, ticks: { stepSize: 1 } },
+            x: { ticks: { font: { family: 'Be Vietnam Pro', size: 11 } } }
+          }
+        }
+      });
+
+      // Biểu đồ tròn phân loại trạng thái toàn đơn vị
+      let over2 = 0, no3m = 0, no2mOnly = 0, normal = 0;
+      soldiers.forEach(s => {
+        const st = getSoldierVisitStats(s.id);
+        if (st.isOver2In1M) over2++;
+        else if (st.isNoVisit3M) no3m++;
+        else if (st.isNoVisit2M) no2mOnly++;
+        else normal++;
+      });
+
+      const ctxDoughnut = document.getElementById('alertStatusChart').getContext('2d');
+      if (doughnutChartInstance) doughnutChartInstance.destroy();
+
+      doughnutChartInstance = new Chart(ctxDoughnut, {
+        type: 'doughnut',
+        data: {
+          labels: [
+            'Bình thường (1-2 lượt/tháng)',
+            'Thăm quá 2 lần/tháng',
+            '2 tháng chưa có người thăm',
+            '3 tháng chưa có người thăm'
+          ],
+          datasets: [{
+            data: [normal, over2, no2mOnly, no3m],
+            backgroundColor: ['#166534', '#dc2626', '#eab308', '#ea580c'],
+            borderWidth: 2,
+            borderColor: '#ffffff'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { font: { family: 'Be Vietnam Pro', size: 11 }, boxWidth: 12 } }
+          }
+        }
+      });
+    }
+
+    function renderOfficerVisitsTable() {
+      const tbody = document.getElementById('officerVisitsTableBody');
+      tbody.innerHTML = visits.map(v => {
+        const s = soldiers.find(item => item.id === v.soldierId) || { fullName: 'Không rõ', rank: '', unit: '' };
+        const badgeClass = v.status === 'Đã duyệt'
+          ? 'bg-emerald-100 text-emerald-800'
+          : v.status === 'Từ chối'
+          ? 'bg-red-100 text-red-800'
+          : 'bg-amber-100 text-amber-800';
+
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 px-3 font-medium">${v.visitDate}<span class="block text-xs text-slate-400">${v.session}</span></td>
+            <td class="py-2.5 px-3 font-bold text-emerald-950">${s.fullName}<span class="block text-xs font-normal text-slate-500">${s.rank} - ${s.unit}</span></td>
+            <td class="py-2.5 px-3">${v.visitorName} <span class="text-xs text-slate-500">(${v.relation} • ${v.guestCount} người)</span></td>
+            <td class="py-2.5 px-3 text-xs">CCCD: ${v.cccd}<span class="block text-slate-500">SĐT: ${v.phone}</span></td>
+            <td class="py-2.5 px-3 text-xs text-slate-600">${v.note || '-'}</td>
+            <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-xs font-bold ${badgeClass}">${v.status}</span></td>
+            <td class="py-2.5 px-3 text-right space-x-1 whitespace-nowrap">
+              ${v.status !== 'Đã duyệt' ? `<button onclick="updateVisitStatus('${v.id}', 'Đã duyệt')" class="px-2 py-1 bg-emerald-700 text-white text-xs rounded hover:bg-emerald-800">Duyệt</button>` : ''}
+              ${v.status !== 'Từ chối' ? `<button onclick="updateVisitStatus('${v.id}', 'Từ chối')" class="px-2 py-1 bg-amber-600 text-white text-xs rounded hover:bg-amber-700">Từ chối</button>` : ''}
+              <button onclick="deleteVisit('${v.id}')" class="px-2 py-1 bg-red-600 text-white text-xs rounded hover:bg-red-700">Xóa</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function updateVisitStatus(visitId, newStatus) {
+      const idx = visits.findIndex(v => v.id === visitId);
+      if (idx !== -1) {
+        visits[idx].status = newStatus;
+        saveData();
+        refreshAllViews();
+        showToast(`Đã cập nhật trạng thái phiếu thăm thành: ${newStatus}`);
+      }
+    }
+
+    function deleteVisit(visitId) {
+      if (!confirm('Xóa lượt đăng ký thăm này khỏi hệ thống?')) return;
+      visits = visits.filter(v => v.id !== visitId);
+      saveData();
+      refreshAllViews();
+      showToast('Đã xóa lượt đăng ký thăm.');
+    }
+
+    // =========================================================================
+    // 6. IMPORT & EXPORT EXCEL DANH SÁCH QUÂN NHÂN & BÁO CÁO
+    // =========================================================================
+    function formatExcelDate(val) {
+      if (!val) return '';
+      if (typeof val === 'number') {
+        const utcDays = Math.floor(val - 25569);
+        const date = new Date(utcDays * 86400 * 1000);
+        const dd = String(date.getUTCDate()).padStart(2, '0');
+        const mm = String(date.getUTCMonth() + 1).padStart(2, '0');
+        const yyyy = date.getUTCFullYear();
+        return `${dd}/${mm}/${yyyy}`;
+      }
+      return String(val).trim();
+    }
+
+    function downloadSampleExcel() {
+      const sampleRows = [
+        {
+          'Họ và tên': 'Nguyễn Văn An',
+          'Ngày tháng năm sinh': '15/04/2005',
+          'Cấp bậc': 'Binh nhất',
+          'Chức vụ': 'Chiến sĩ',
+          'Đơn vị': 'Trung đội 1 - Đại đội 1',
+          'Quê quán': 'Sơn Tịnh, Quảng Ngãi',
+          'Bố mẹ': 'Bố: Nguyễn Văn Bình - Mẹ: Lê Thị Cúc'
+        },
+        {
+          'Họ và tên': 'Trần Minh Quân',
+          'Ngày tháng năm sinh': '22/08/2004',
+          'Cấp bậc': 'Hạ sĩ',
+          'Chức vụ': 'Tiểu đội trưởng',
+          'Đơn vị': 'Trung đội 1 - Đại đội 1',
+          'Quê quán': 'Tam Kỳ, Quảng Nam',
+          'Bố mẹ': 'Bố: Trần Văn Dũng - Mẹ: Phạm Thị Hoa'
+        }
+      ];
+
+      const worksheet = XLSX.utils.json_to_sheet(sampleRows);
+      worksheet['!cols'] = [
+        { wch: 22 }, { wch: 20 }, { wch: 14 }, { wch: 18 }, { wch: 25 }, { wch: 25 }, { wch: 38 }
+      ];
+      const workbook = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(workbook, worksheet, 'DanhSachQuanNhan');
+      XLSX.writeFile(workbook, 'Mau_Danh_Sach_Quan_Nhan_QuanLyThamThan.xlsx');
+      showToast('Đã tải xuống tệp Excel mẫu chuẩn!');
+    }
+
+    function handleExcelImport(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const data = new Uint8Array(e.target.result);
+          const workbook = XLSX.read(data, { type: 'array' });
+          const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+          const jsonRows = XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
+
+          if (jsonRows.length === 0) {
+            alert('Tệp Excel không có dữ liệu!');
+            return;
+          }
+
+          const importedSoldiers = jsonRows.map((row, idx) => {
+            // Chuẩn hóa tên cột không phân biệt hoa thường
+            const getCol = (keywords) => {
+              const foundKey = Object.keys(row).find(k =>
+                keywords.some(kw => k.toLowerCase().trim().includes(kw))
+              );
+              return foundKey ? row[foundKey] : '';
+            };
+
+            return {
+              id: 'QN_IMP_' + Date.now() + '_' + idx,
+              fullName: String(getCol(['họ và tên', 'họ tên', 'tên'])).trim(),
+              dob: formatExcelDate(getCol(['ngày tháng năm sinh', 'ngày sinh', 'sinh'])),
+              rank: String(getCol(['cấp bậc'])).trim() || 'Chiến sĩ',
+              position: String(getCol(['chức vụ'])).trim() || 'Chiến sĩ',
+              unit: String(getCol(['đơn vị'])).trim() || 'Đơn vị 1',
+              hometown: String(getCol(['quê quán', 'địa chỉ'])).trim(),
+              parents: String(getCol(['bố mẹ', 'thân nhân', 'phụ huynh'])).trim()
+            };
+          }).filter(s => s.fullName !== '');
+
+          if (importedSoldiers.length === 0) {
+            alert('Không tìm thấy cột "Họ và tên" hợp lệ trong file Excel!');
+            return;
+          }
+
+          const replaceMode = confirm(
+            `Đã đọc thành công ${importedSoldiers.length} quân nhân từ Excel.\n` +
+            `- Nhấn OK để THAY THẾ toàn bộ danh sách cũ.\n` +
+            `- Nhấn Cancel (Hủy) để THÊM NỐI TIẾP vào danh sách hiện tại.`
+          );
+
+          if (replaceMode) {
+            soldiers = importedSoldiers;
+          } else {
+            soldiers = [...soldiers, ...importedSoldiers];
+          }
+
+          saveData();
+          refreshAllViews();
+          showToast(`★ Đã import thành công ${importedSoldiers.length} quân nhân từ Excel!`);
+        } catch (err) {
+          console.error(err);
+          alert('Có lỗi khi đọc tệp Excel. Vui lòng kiểm tra định dạng tệp!');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function exportStatisticsExcel() {
+      const exportRows = soldiers.map((s, idx) => {
+        const st = getSoldierVisitStats(s.id);
+        let canhBao = [];
+        if (st.isOver2In1M) canhBao.push('Thăm quá 2 lần/tháng');
+        if (st.isNoVisit3M) canhBao.push('3 tháng chưa có người thăm');
+        else if (st.isNoVisit2M) canhBao.push('2 tháng chưa có người thăm');
+
+        return {
+          'STT': idx + 1,
+          'Họ và tên': s.fullName,
+          'Ngày sinh': s.dob,
+          'Cấp bậc': s.rank,
+          'Chức vụ': s.position,
+          'Đơn vị': s.unit,
+          'Quê quán': s.hometown,
+          'Bố mẹ': s.parents,
+          'Lượt thăm 1 tuần': st.count1W,
+          'Lượt thăm 1 tháng': st.count1M,
+          'Lượt thăm 2 tháng': st.count2M,
+          'Lượt thăm 3 tháng': st.count3M,
+          'Cảnh báo quản lý': canhBao.length ? canhBao.join('; ') : 'Bình thường'
+        };
+      });
+
+      const ws = XLSX.utils.json_to_sheet(exportRows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'ThongKeThamThan');
+      XLSX.writeFile(wb, `Bao_Cao_Tham_Than_${getTodayISO()}.xlsx`);
+      showToast('Đã xuất file Excel báo cáo thống kê!');
+    }
+
+    function renderSoldiersTable() {
+      const tbody = document.getElementById('soldiersTableBody');
+      const keyword = document.getElementById('soldierSearchInput').value.toLowerCase().trim();
+      const unitFilter = document.getElementById('soldierUnitFilter').value;
+
+      const filtered = soldiers.filter(s => {
+        const matchUnit = !unitFilter || s.unit === unitFilter;
+        const matchKeyword = !keyword ||
+          s.fullName.toLowerCase().includes(keyword) ||
+          s.hometown.toLowerCase().includes(keyword) ||
+          s.parents.toLowerCase().includes(keyword) ||
+          s.unit.toLowerCase().includes(keyword);
+        return matchUnit && matchKeyword;
+      });
+
+      tbody.innerHTML = filtered.map((s, idx) => `
+        <tr class="hover:bg-emerald-50/50">
+          <td class="py-3 px-3 font-semibold text-slate-500">${idx + 1}</td>
+          <td class="py-3 px-3 font-bold text-emerald-950">${s.fullName}</td>
+          <td class="py-3 px-3 text-xs">${s.dob}</td>
+          <td class="py-3 px-3 text-xs font-semibold text-emerald-800">${s.rank}</td>
+          <td class="py-3 px-3 text-xs">${s.position}</td>
+          <td class="py-3 px-3 text-xs font-medium">${s.unit}</td>
+          <td class="py-3 px-3 text-xs">${s.hometown}</td>
+          <td class="py-3 px-3 text-xs text-slate-600">${s.parents}</td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 7. KHỞI CHẠY LẦN ĐẦU
+    // =========================================================================
+    function refreshAllViews() {
+      populateUnitDropdowns();
+      populateSoldierSelect();
+      renderPublicRecentVisits();
+      renderSoldiersTable();
+      renderOfficerDashboard();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('regDate').value = getTodayISO();
+      refreshAllViews();
+    });
+  </script>
+</body>
+</html>
